@@ -448,5 +448,35 @@ render(savedLang && SUPPORTED.includes(savedLang) ? savedLang : detectDefaultLan
   new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
 </script>
+<style>
+.seasonbar{position:relative;z-index:1000;background:#b50818;color:#fff;text-align:center;padding:10px 14px;font:600 .82rem/1.45 'Raleway',sans-serif;letter-spacing:.03em;border-bottom:2px solid #be9f6c}
+.seasonbar a{color:#fff;text-decoration:underline;white-space:nowrap}
+</style>
+<script>
+(function(){
+  var T={
+    de:"Reservierung Nov./Dez.: nur telefonisch oder persönlich. Online wieder ab Januar 2027.",
+    en:"Nov./Dec. bookings: by phone or in person only. Online booking again from January 2027.",
+    it:"Prenotazioni nov./dic.: solo per telefono o di persona. Online da gennaio 2027.",
+    fr:"Réservations nov./déc. : uniquement par téléphone ou sur place. En ligne à nouveau dès janvier 2027.",
+    es:"Reservas nov./dic.: solo por teléfono o en persona. En línea de nuevo desde enero de 2027.",
+    sv:"Bokningar nov./dec.: endast via telefon eller på plats. Onlinebokning igen från januari 2027.",
+    da:"Bordbestilling nov./dec.: kun telefonisk eller i restauranten. Online igen fra januar 2027.",
+    pl:"Rezerwacje na listopad/grudzień: tylko telefonicznie lub osobiście. Online ponownie od stycznia 2027.",
+    uk:"Бронювання на листопад/грудень: лише телефоном або особисто. Онлайн знову з січня 2027.",
+    ru:"Бронирование на ноябрь/декабрь: только по телефону или лично. Онлайн снова с января 2027.",
+    el:"Κρατήσεις Νοέμβριο/Δεκέμβριο: μόνο τηλεφωνικά ή αυτοπροσώπως. Online ξανά από τον Ιανουάριο 2027.",
+    tr:"Kasım/Aralık rezervasyonları: yalnızca telefonla veya şahsen. Online rezervasyon Ocak 2027'den itibaren."
+  };
+  var bar=document.createElement("div");bar.className="seasonbar";
+  document.body.insertBefore(bar,document.body.firstChild);
+  function upd(){
+    var l=(document.documentElement.lang||"de").slice(0,2).toLowerCase();if(!T[l])l="de";
+    bar.innerHTML=T[l]+' <a href="tel:+49413137275">04131 37275</a>';
+  }
+  upd();
+  new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+})();
+</script>
 </body>
 </html>
