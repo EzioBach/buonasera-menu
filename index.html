@@ -478,5 +478,167 @@ render(savedLang && SUPPORTED.includes(savedLang) ? savedLang : detectDefaultLan
   new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
 </script>
+<style>
+.nycat{border:1px solid #be9f6c;border-left:6px solid #b50818;background:linear-gradient(180deg,#fff3ea,#ffffff);box-shadow:0 8px 24px rgba(120,20,30,.12)}
+.nycat h2{color:#b50818}
+</style>
+<script>
+(function(){
+  var N={
+ "de": [
+  "✦ Silvester-Menü · 31.12.2026",
+  "Zum Empfang, nach Wahl – mit Alkohol: Prosecco oder Buona Sera Cocktail; ohne Alkohol: Crodino oder San Bitter.",
+  "Vitello Tonnato und Entenbrust-Carpaccio.",
+  "Lachs-Ravioli mit Roter Bete.",
+  "Hauptgericht zur Wahl – Fisch: Riesen-Scampi mit Kopf, ohne Schale, mit Zucchini-Minze-Creme. Beilage: Rosmarinkartoffeln.",
+  "Oder Fleisch: Hirschrückenfilet mit Brombeersauce auf Kürbis-Kartoffel-Püree. Beilage: Prinzessbohnen mit San-Daniele-Schinken.",
+  "Hausgemachter Sahnepudding mit frischer Mango.",
+  "Menüpreis pro Person",
+  "Donnerstag, 31. Dezember 2026 – Abendessen bei uns bis 22:00 Uhr. Reservierung telefonisch: 04131 37275. Änderungen vorbehalten."
+ ],
+ "en": [
+  "✦ New Year's Eve Menu · 31.12.2026",
+  "Welcome aperitif of your choice – with alcohol: Prosecco or Buona Sera cocktail; without alcohol: Crodino or San Bitter.",
+  "Vitello tonnato and duck breast carpaccio.",
+  "Salmon ravioli with beetroot.",
+  "Main course, your choice – fish: giant prawns with head, shell removed, with zucchini-mint cream. Side: rosemary potatoes.",
+  "Or meat: venison loin fillet with blackberry sauce on pumpkin-potato purée. Side: green beans with San Daniele ham.",
+  "Homemade cream pudding with fresh mango.",
+  "Menu price per person",
+  "Thursday, 31 December 2026 – dining with us until 10 pm. Reservations by phone: 04131 37275. Subject to change."
+ ],
+ "it": [
+  "✦ Menù di San Silvestro · 31.12.2026",
+  "Aperitivo di benvenuto a scelta – con alcol: Prosecco o cocktail Buona Sera; analcolico: Crodino o San Bitter.",
+  "Vitello tonnato e carpaccio di petto d'anatra.",
+  "Ravioli al salmone con barbabietola.",
+  "Piatto principale a scelta – pesce: gamberoni con testa, sgusciati, con crema di zucchine e menta. Contorno: patate al rosmarino.",
+  "Oppure carne: filetto di cervo con salsa ai frutti di bosco su purè di zucca e patate. Contorno: fagiolini con prosciutto San Daniele.",
+  "Panna cotta fatta in casa con mango fresco.",
+  "Prezzo del menù a persona",
+  "Giovedì 31 dicembre 2026 – cena da noi fino alle 22:00. Prenotazioni per telefono: 04131 37275. Salvo modifiche."
+ ],
+ "fr": [
+  "✦ Menu de la Saint-Sylvestre · 31.12.2026",
+  "Apéritif de bienvenue au choix – avec alcool : Prosecco ou cocktail Buona Sera ; sans alcool : Crodino ou San Bitter.",
+  "Vitello tonnato et carpaccio de magret de canard.",
+  "Ravioli au saumon et à la betterave.",
+  "Plat principal au choix – poisson : gambas géantes avec tête, décortiquées, crème de courgettes à la menthe. Accompagnement : pommes de terre au romarin.",
+  "Ou viande : filet de dos de cerf, sauce aux mûres, sur purée de potiron et pommes de terre. Accompagnement : haricots verts au jambon San Daniele.",
+  "Panna cotta maison à la mangue fraîche.",
+  "Prix du menu par personne",
+  "Jeudi 31 décembre 2026 – dîner chez nous jusqu'à 22h00. Réservation par téléphone : 04131 37275. Sous réserve de modifications."
+ ],
+ "es": [
+  "✦ Menú de Nochevieja · 31.12.2026",
+  "Aperitivo de bienvenida a elegir – con alcohol: Prosecco o cóctel Buona Sera; sin alcohol: Crodino o San Bitter.",
+  "Vitello tonnato y carpaccio de pechuga de pato.",
+  "Ravioli de salmón con remolacha.",
+  "Plato principal a elegir – pescado: langostinos gigantes con cabeza, sin cáscara, con crema de calabacín y menta. Guarnición: patatas al romero.",
+  "O carne: lomo de ciervo con salsa de moras sobre puré de calabaza y patata. Guarnición: judías verdes con jamón San Daniele.",
+  "Panna cotta casera con mango fresco.",
+  "Precio del menú por persona",
+  "Jueves, 31 de diciembre de 2026 – cena con nosotros hasta las 22:00. Reservas por teléfono: 04131 37275. Sujeto a cambios."
+ ],
+ "sv": [
+  "✦ Nyårsmeny · 31.12.2026",
+  "Välkomstaperitif efter val – med alkohol: Prosecco eller Buona Sera-cocktail; utan alkohol: Crodino eller San Bitter.",
+  "Vitello tonnato och carpaccio på andbröst.",
+  "Laxravioli med rödbeta.",
+  "Huvudrätt efter val – fisk: jättelika scampi med huvud, utan skal, med zucchini- och mintkräm. Tillbehör: rosmarinpotatis.",
+  "Eller kött: hjortryggfilé med björnbärssås på pumpa- och potatispuré. Tillbehör: haricots verts med San Daniele-skinka.",
+  "Hemlagad panna cotta med färsk mango.",
+  "Menypris per person",
+  "Torsdag 31 december 2026 – middag hos oss till kl. 22.00. Bordsbokning via telefon: 04131 37275. Med reservation för ändringar."
+ ],
+ "da": [
+  "✦ Nytårsmenu · 31.12.2026",
+  "Velkomstaperitif efter valg – med alkohol: Prosecco eller Buona Sera-cocktail; uden alkohol: Crodino eller San Bitter.",
+  "Vitello tonnato og carpaccio af andebryst.",
+  "Laksravioli med rødbede.",
+  "Hovedret efter valg – fisk: kæmpescampi med hoved, uden skal, med zucchini-mynte-creme. Tilbehør: rosmarinkartofler.",
+  "Eller kød: hjorteryg-filet med brombærsauce på græskar-kartoffelmos. Tilbehør: grønne bønner med San Daniele-skinke.",
+  "Hjemmelavet panna cotta med frisk mango.",
+  "Menupris pr. person",
+  "Torsdag den 31. december 2026 – middag hos os til kl. 22.00. Bordbestilling på telefon: 04131 37275. Med forbehold for ændringer."
+ ],
+ "pl": [
+  "✦ Menu sylwestrowe · 31.12.2026",
+  "Aperitif powitalny do wyboru – z alkoholem: prosecco lub koktajl Buona Sera; bezalkoholowy: Crodino lub San Bitter.",
+  "Vitello tonnato i carpaccio z piersi kaczki.",
+  "Ravioli z łososiem i burakiem.",
+  "Danie główne do wyboru – ryba: olbrzymie scampi z głową, bez skorupy, z kremem cukiniowo-miętowym. Dodatek: ziemniaki z rozmarynem.",
+  "Lub mięso: polędwica jelenia z sosem jeżynowym na puree z dyni i ziemniaków. Dodatek: fasolka szparagowa z szynką San Daniele.",
+  "Domowa panna cotta ze świeżym mango.",
+  "Cena menu za osobę",
+  "Czwartek, 31 grudnia 2026 – kolacja u nas do godz. 22:00. Rezerwacje telefonicznie: 04131 37275. Zastrzegamy możliwość zmian."
+ ],
+ "uk": [
+  "✦ Новорічне меню · 31.12.2026",
+  "Вітальний аперитив на вибір – з алкоголем: просекко або коктейль Buona Sera; без алкоголю: Crodino або San Bitter.",
+  "Вітелло тоннато та карпаччо з качиної грудки.",
+  "Равіолі з лососем і буряком.",
+  "Основна страва на вибір – риба: гігантські скампі з головою, без панцира, з кремом із цукіні та м’яти. Гарнір: картопля з розмарином.",
+  "Або м’ясо: філе спинки оленя з ожиновим соусом на гарбузово-картопляному пюре. Гарнір: зелена квасоля з шинкою Сан-Даніеле.",
+  "Домашня панна котта зі свіжим манго.",
+  "Ціна меню на особу",
+  "Четвер, 31 грудня 2026 – вечеря у нас до 22:00. Бронювання телефоном: 04131 37275. Можливі зміни."
+ ],
+ "ru": [
+  "✦ Новогоднее меню · 31.12.2026",
+  "Приветственный аперитив на выбор – с алкоголем: просекко или коктейль Buona Sera; без алкоголя: Crodino или San Bitter.",
+  "Вителло тоннато и карпаччо из утиной грудки.",
+  "Равиоли с лососем и свёклой.",
+  "Основное блюдо на выбор – рыба: гигантские скампи с головой, без панциря, с кремом из цукини и мяты. Гарнир: картофель с розмарином.",
+  "Или мясо: филе спинки оленя с ежевичным соусом на пюре из тыквы и картофеля. Гарнир: стручковая фасоль с ветчиной Сан-Даниеле.",
+  "Домашняя панна котта со свежим манго.",
+  "Цена меню на человека",
+  "Четверг, 31 декабря 2026 – ужин у нас до 22:00. Бронирование по телефону: 04131 37275. Возможны изменения."
+ ],
+ "el": [
+  "✦ Πρωτοχρονιάτικο μενού · 31.12.2026",
+  "Απεριτίφ καλωσορίσματος της επιλογής σας – με αλκοόλ: Prosecco ή κοκτέιλ Buona Sera· χωρίς αλκοόλ: Crodino ή San Bitter.",
+  "Βιτέλο τονάτο και καρπάτσιο από στήθος πάπιας.",
+  "Ραβιόλια με σολομό και παντζάρι.",
+  "Κυρίως πιάτο της επιλογής σας – ψάρι: γιγαντιαίες γαρίδες scampi με κεφάλι, χωρίς όστρακο, με κρέμα κολοκυθιού και δυόσμου. Συνοδευτικό: πατάτες με δεντρολίβανο.",
+  "Ή κρέας: φιλέτο ράχης ελαφιού με σάλτσα βατόμουρου σε πουρέ κολοκύθας και πατάτας. Συνοδευτικό: φασολάκια με ζαμπόν San Daniele.",
+  "Σπιτική πανακότα με φρέσκο μάνγκο.",
+  "Τιμή μενού ανά άτομο",
+  "Πέμπτη 31 Δεκεμβρίου 2026 – δείπνο μαζί μας έως τις 22:00. Κρατήσεις τηλεφωνικά: 04131 37275. Με επιφύλαξη αλλαγών."
+ ],
+ "tr": [
+  "✦ Yılbaşı Menüsü · 31.12.2026",
+  "Seçime göre karşılama aperitifi – alkollü: Prosecco veya Buona Sera kokteyli; alkolsüz: Crodino veya San Bitter.",
+  "Vitello tonnato ve ördek göğsü carpaccio.",
+  "Somonlu ravioli, pancar ile.",
+  "Seçime göre ana yemek – balık: kafalı, kabuğu soyulmuş dev scampi, kabak-nane kremasıyla. Garnitür: biberiyeli patates.",
+  "Veya et: kabak-patates püresi üzerinde böğürtlen soslu geyik fileto. Garnitür: San Daniele jambonlu taze fasulye.",
+  "Taze mangolu ev yapımı panna cotta.",
+  "Kişi başı menü fiyatı",
+  "31 Aralık 2026 Perşembe – akşam yemeği bizimle saat 22:00'ye kadar. Rezervasyon telefonla: 04131 37275. Değişiklik hakkı saklıdır."
+ ]
+};
+  var NAMES=["Aperitivo di benvenuto","Duetto di Antipasti","Ravioli con Salmone alla Bietola","Gamberoni Trapanese","Cervo alla Boscaiola","Pannacotta al Mango"];
+  Object.keys(N).forEach(function(l){
+    var d=MENU_DATA[l],t=N[l];if(!d||d.__ny)return;
+    var items=[
+      {name:NAMES[0],desc:t[1],price:"",icons:[]},
+      {name:NAMES[1],desc:t[2],price:"",icons:[]},
+      {name:NAMES[2],desc:t[3],price:"",icons:[]},
+      {name:NAMES[3],desc:t[4],price:"",icons:[]},
+      {name:NAMES[4],desc:t[5],price:"",icons:[]},
+      {name:NAMES[5],desc:t[6],price:"",icons:[]},
+      {name:t[7],desc:t[8],price:"75,00 \u20ac",icons:[]}
+    ];
+    d.categories.unshift({name:t[0],items:items,green:false});
+    d.nav_order=[0].concat(d.nav_order.map(function(i){return i+1;}));
+    d.__ny=true;
+  });
+  function decorate(){var c=document.querySelector("#menu-root .category");if(c)c.classList.add("nycat");}
+  var base=render;
+  render=function(l){base(l);decorate();};
+  render(document.documentElement.lang||"de");
+})();
+</script>
 </body>
 </html>
