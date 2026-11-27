@@ -478,166 +478,64 @@ render(savedLang && SUPPORTED.includes(savedLang) ? savedLang : detectDefaultLan
   new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
 </script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-.nycat{border:1px solid #be9f6c;border-left:6px solid #b50818;background:linear-gradient(180deg,#fff3ea,#ffffff);box-shadow:0 8px 24px rgba(120,20,30,.12)}
-.nycat h2{color:#b50818}
+.nyb{display:block;position:relative;z-index:999;width:100%;border:0;border-bottom:2px solid #be9f6c;cursor:pointer;padding:9px 12px;text-align:center;color:#f6dca0;background:radial-gradient(ellipse at 50% 0%,#5a0f1a 0%,#1a0a0d 75%);font:600 .78rem 'Raleway',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.nyb b{font:400 1.7rem/1 'Great Vibes',cursive;letter-spacing:.02em;text-transform:none;color:#ff6a78;margin-right:8px;vertical-align:middle}
+.nyb .go{display:inline-block;margin-left:8px;padding:4px 12px;border:1px solid #be9f6c;border-radius:20px;font-size:.68rem;vertical-align:middle;background:rgba(190,159,108,.12)}
+.nyb:hover .go{background:#be9f6c;color:#1a0d0f}
+.nym{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(5,2,3,.84);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.nym.show{display:flex}
+.nym-box{position:relative;width:100%;max-width:580px;max-height:92vh;overflow:auto;text-align:center;color:#f3ead7;font-family:'Raleway',sans-serif;padding:40px 26px 30px;border:1px solid #be9f6c;background:radial-gradient(ellipse at 50% 0%,#4a0d17 0%,#16090b 60%,#0b0708 100%);box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 0 0 5px #120a0c,inset 0 0 0 6px rgba(190,159,108,.35)}
+.nym-box::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 10%,#f6dca0 50%,transparent 51%),radial-gradient(1.6px 1.6px at 88% 14%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 20% 60%,#f6dca0 50%,transparent 51%),radial-gradient(1.6px 1.6px at 92% 70%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 70% 92%,#f6dca0 50%,transparent 51%);animation:nytw 4s ease-in-out infinite alternate}
+@keyframes nytw{from{opacity:.25}to{opacity:1}}
+.nym-x{position:absolute;top:10px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #be9f6c;background:rgba(0,0,0,.3);color:#f6dca0;font-size:1.3rem;line-height:1;cursor:pointer}
+.nym-date{display:inline-block;padding:6px 18px;border:1px solid #be9f6c;color:#f6dca0;font:600 .74rem 'Raleway',sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.nym-h{margin:10px 0 0;font:400 clamp(2.8rem,11vw,4.2rem)/1.05 'Great Vibes',cursive;color:#ff3b4f;text-shadow:0 0 26px rgba(255,59,79,.35)}
+.nym-lead{max-width:430px;margin:8px auto 0;font:400 .95rem/1.55 'Raleway',sans-serif;color:#d8c9a8}
+.nym-orn{margin:16px 0 4px;color:#be9f6c}
+.nym-it{padding:16px 4px;border-top:1px solid rgba(190,159,108,.22)}
+.nym-it:first-of-type{border-top:0}
+.nym-n{font:italic 600 1.55rem/1.2 'Cormorant Garamond',serif;color:#fff}
+.nym-d{margin:4px 0 0;font:400 .92rem/1.55 'Raleway',sans-serif;color:#dccfb3}
+.nym-price{margin-top:14px}
+.nym-price b{display:block;font:600 3.4rem/1 'Cormorant Garamond',serif;color:#f6dca0}
+.nym-price span{font:500 .78rem 'Raleway',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d8c9a8}
+.nym-call{display:inline-block;margin-top:20px;padding:15px 28px;background:#e10a1f;color:#fff!important;text-decoration:none!important;border:1px solid #f6dca0;font:600 .86rem 'Raleway',sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 30px rgba(225,10,31,.45)}
+.nym-wish{margin-top:22px;font:400 2rem 'Great Vibes',cursive;color:#f6dca0}
+@media(prefers-reduced-motion:reduce){.nym-box::before{animation:none}}
 </style>
 <script>
 (function(){
-  var N={
- "de": [
-  "✦ Silvester-Menü · 31.12.2026",
-  "Zum Empfang, nach Wahl – mit Alkohol: Prosecco oder Buona Sera Cocktail; ohne Alkohol: Crodino oder San Bitter.",
-  "Vitello Tonnato und Entenbrust-Carpaccio.",
-  "Lachs-Ravioli mit Roter Bete.",
-  "Hauptgericht zur Wahl – Fisch: Riesen-Scampi mit Kopf, ohne Schale, mit Zucchini-Minze-Creme. Beilage: Rosmarinkartoffeln.",
-  "Oder Fleisch: Hirschrückenfilet mit Brombeersauce auf Kürbis-Kartoffel-Püree. Beilage: Prinzessbohnen mit San-Daniele-Schinken.",
-  "Hausgemachter Sahnepudding mit frischer Mango.",
-  "Menüpreis pro Person",
-  "Donnerstag, 31. Dezember 2026 – Abendessen bei uns bis 22:00 Uhr. Reservierung telefonisch: 04131 37275. Änderungen vorbehalten."
- ],
- "en": [
-  "✦ New Year's Eve Menu · 31.12.2026",
-  "Welcome aperitif of your choice – with alcohol: Prosecco or Buona Sera cocktail; without alcohol: Crodino or San Bitter.",
-  "Vitello tonnato and duck breast carpaccio.",
-  "Salmon ravioli with beetroot.",
-  "Main course, your choice – fish: giant prawns with head, shell removed, with zucchini-mint cream. Side: rosemary potatoes.",
-  "Or meat: venison loin fillet with blackberry sauce on pumpkin-potato purée. Side: green beans with San Daniele ham.",
-  "Homemade cream pudding with fresh mango.",
-  "Menu price per person",
-  "Thursday, 31 December 2026 – dining with us until 10 pm. Reservations by phone: 04131 37275. Subject to change."
- ],
- "it": [
-  "✦ Menù di San Silvestro · 31.12.2026",
-  "Aperitivo di benvenuto a scelta – con alcol: Prosecco o cocktail Buona Sera; analcolico: Crodino o San Bitter.",
-  "Vitello tonnato e carpaccio di petto d'anatra.",
-  "Ravioli al salmone con barbabietola.",
-  "Piatto principale a scelta – pesce: gamberoni con testa, sgusciati, con crema di zucchine e menta. Contorno: patate al rosmarino.",
-  "Oppure carne: filetto di cervo con salsa ai frutti di bosco su purè di zucca e patate. Contorno: fagiolini con prosciutto San Daniele.",
-  "Panna cotta fatta in casa con mango fresco.",
-  "Prezzo del menù a persona",
-  "Giovedì 31 dicembre 2026 – cena da noi fino alle 22:00. Prenotazioni per telefono: 04131 37275. Salvo modifiche."
- ],
- "fr": [
-  "✦ Menu de la Saint-Sylvestre · 31.12.2026",
-  "Apéritif de bienvenue au choix – avec alcool : Prosecco ou cocktail Buona Sera ; sans alcool : Crodino ou San Bitter.",
-  "Vitello tonnato et carpaccio de magret de canard.",
-  "Ravioli au saumon et à la betterave.",
-  "Plat principal au choix – poisson : gambas géantes avec tête, décortiquées, crème de courgettes à la menthe. Accompagnement : pommes de terre au romarin.",
-  "Ou viande : filet de dos de cerf, sauce aux mûres, sur purée de potiron et pommes de terre. Accompagnement : haricots verts au jambon San Daniele.",
-  "Panna cotta maison à la mangue fraîche.",
-  "Prix du menu par personne",
-  "Jeudi 31 décembre 2026 – dîner chez nous jusqu'à 22h00. Réservation par téléphone : 04131 37275. Sous réserve de modifications."
- ],
- "es": [
-  "✦ Menú de Nochevieja · 31.12.2026",
-  "Aperitivo de bienvenida a elegir – con alcohol: Prosecco o cóctel Buona Sera; sin alcohol: Crodino o San Bitter.",
-  "Vitello tonnato y carpaccio de pechuga de pato.",
-  "Ravioli de salmón con remolacha.",
-  "Plato principal a elegir – pescado: langostinos gigantes con cabeza, sin cáscara, con crema de calabacín y menta. Guarnición: patatas al romero.",
-  "O carne: lomo de ciervo con salsa de moras sobre puré de calabaza y patata. Guarnición: judías verdes con jamón San Daniele.",
-  "Panna cotta casera con mango fresco.",
-  "Precio del menú por persona",
-  "Jueves, 31 de diciembre de 2026 – cena con nosotros hasta las 22:00. Reservas por teléfono: 04131 37275. Sujeto a cambios."
- ],
- "sv": [
-  "✦ Nyårsmeny · 31.12.2026",
-  "Välkomstaperitif efter val – med alkohol: Prosecco eller Buona Sera-cocktail; utan alkohol: Crodino eller San Bitter.",
-  "Vitello tonnato och carpaccio på andbröst.",
-  "Laxravioli med rödbeta.",
-  "Huvudrätt efter val – fisk: jättelika scampi med huvud, utan skal, med zucchini- och mintkräm. Tillbehör: rosmarinpotatis.",
-  "Eller kött: hjortryggfilé med björnbärssås på pumpa- och potatispuré. Tillbehör: haricots verts med San Daniele-skinka.",
-  "Hemlagad panna cotta med färsk mango.",
-  "Menypris per person",
-  "Torsdag 31 december 2026 – middag hos oss till kl. 22.00. Bordsbokning via telefon: 04131 37275. Med reservation för ändringar."
- ],
- "da": [
-  "✦ Nytårsmenu · 31.12.2026",
-  "Velkomstaperitif efter valg – med alkohol: Prosecco eller Buona Sera-cocktail; uden alkohol: Crodino eller San Bitter.",
-  "Vitello tonnato og carpaccio af andebryst.",
-  "Laksravioli med rødbede.",
-  "Hovedret efter valg – fisk: kæmpescampi med hoved, uden skal, med zucchini-mynte-creme. Tilbehør: rosmarinkartofler.",
-  "Eller kød: hjorteryg-filet med brombærsauce på græskar-kartoffelmos. Tilbehør: grønne bønner med San Daniele-skinke.",
-  "Hjemmelavet panna cotta med frisk mango.",
-  "Menupris pr. person",
-  "Torsdag den 31. december 2026 – middag hos os til kl. 22.00. Bordbestilling på telefon: 04131 37275. Med forbehold for ændringer."
- ],
- "pl": [
-  "✦ Menu sylwestrowe · 31.12.2026",
-  "Aperitif powitalny do wyboru – z alkoholem: prosecco lub koktajl Buona Sera; bezalkoholowy: Crodino lub San Bitter.",
-  "Vitello tonnato i carpaccio z piersi kaczki.",
-  "Ravioli z łososiem i burakiem.",
-  "Danie główne do wyboru – ryba: olbrzymie scampi z głową, bez skorupy, z kremem cukiniowo-miętowym. Dodatek: ziemniaki z rozmarynem.",
-  "Lub mięso: polędwica jelenia z sosem jeżynowym na puree z dyni i ziemniaków. Dodatek: fasolka szparagowa z szynką San Daniele.",
-  "Domowa panna cotta ze świeżym mango.",
-  "Cena menu za osobę",
-  "Czwartek, 31 grudnia 2026 – kolacja u nas do godz. 22:00. Rezerwacje telefonicznie: 04131 37275. Zastrzegamy możliwość zmian."
- ],
- "uk": [
-  "✦ Новорічне меню · 31.12.2026",
-  "Вітальний аперитив на вибір – з алкоголем: просекко або коктейль Buona Sera; без алкоголю: Crodino або San Bitter.",
-  "Вітелло тоннато та карпаччо з качиної грудки.",
-  "Равіолі з лососем і буряком.",
-  "Основна страва на вибір – риба: гігантські скампі з головою, без панцира, з кремом із цукіні та м’яти. Гарнір: картопля з розмарином.",
-  "Або м’ясо: філе спинки оленя з ожиновим соусом на гарбузово-картопляному пюре. Гарнір: зелена квасоля з шинкою Сан-Даніеле.",
-  "Домашня панна котта зі свіжим манго.",
-  "Ціна меню на особу",
-  "Четвер, 31 грудня 2026 – вечеря у нас до 22:00. Бронювання телефоном: 04131 37275. Можливі зміни."
- ],
- "ru": [
-  "✦ Новогоднее меню · 31.12.2026",
-  "Приветственный аперитив на выбор – с алкоголем: просекко или коктейль Buona Sera; без алкоголя: Crodino или San Bitter.",
-  "Вителло тоннато и карпаччо из утиной грудки.",
-  "Равиоли с лососем и свёклой.",
-  "Основное блюдо на выбор – рыба: гигантские скампи с головой, без панциря, с кремом из цукини и мяты. Гарнир: картофель с розмарином.",
-  "Или мясо: филе спинки оленя с ежевичным соусом на пюре из тыквы и картофеля. Гарнир: стручковая фасоль с ветчиной Сан-Даниеле.",
-  "Домашняя панна котта со свежим манго.",
-  "Цена меню на человека",
-  "Четверг, 31 декабря 2026 – ужин у нас до 22:00. Бронирование по телефону: 04131 37275. Возможны изменения."
- ],
- "el": [
-  "✦ Πρωτοχρονιάτικο μενού · 31.12.2026",
-  "Απεριτίφ καλωσορίσματος της επιλογής σας – με αλκοόλ: Prosecco ή κοκτέιλ Buona Sera· χωρίς αλκοόλ: Crodino ή San Bitter.",
-  "Βιτέλο τονάτο και καρπάτσιο από στήθος πάπιας.",
-  "Ραβιόλια με σολομό και παντζάρι.",
-  "Κυρίως πιάτο της επιλογής σας – ψάρι: γιγαντιαίες γαρίδες scampi με κεφάλι, χωρίς όστρακο, με κρέμα κολοκυθιού και δυόσμου. Συνοδευτικό: πατάτες με δεντρολίβανο.",
-  "Ή κρέας: φιλέτο ράχης ελαφιού με σάλτσα βατόμουρου σε πουρέ κολοκύθας και πατάτας. Συνοδευτικό: φασολάκια με ζαμπόν San Daniele.",
-  "Σπιτική πανακότα με φρέσκο μάνγκο.",
-  "Τιμή μενού ανά άτομο",
-  "Πέμπτη 31 Δεκεμβρίου 2026 – δείπνο μαζί μας έως τις 22:00. Κρατήσεις τηλεφωνικά: 04131 37275. Με επιφύλαξη αλλαγών."
- ],
- "tr": [
-  "✦ Yılbaşı Menüsü · 31.12.2026",
-  "Seçime göre karşılama aperitifi – alkollü: Prosecco veya Buona Sera kokteyli; alkolsüz: Crodino veya San Bitter.",
-  "Vitello tonnato ve ördek göğsü carpaccio.",
-  "Somonlu ravioli, pancar ile.",
-  "Seçime göre ana yemek – balık: kafalı, kabuğu soyulmuş dev scampi, kabak-nane kremasıyla. Garnitür: biberiyeli patates.",
-  "Veya et: kabak-patates püresi üzerinde böğürtlen soslu geyik fileto. Garnitür: San Daniele jambonlu taze fasulye.",
-  "Taze mangolu ev yapımı panna cotta.",
-  "Kişi başı menü fiyatı",
-  "31 Aralık 2026 Perşembe – akşam yemeği bizimle saat 22:00'ye kadar. Rezervasyon telefonla: 04131 37275. Değişiklik hakkı saklıdır."
- ]
-};
+  var N={"de": ["✦ Silvester-Menü · 31.12.2026", "Zum Empfang, nach Wahl – mit Alkohol: Prosecco oder Buona Sera Cocktail; ohne Alkohol: Crodino oder San Bitter.", "Vitello Tonnato und Entenbrust-Carpaccio.", "Lachs-Ravioli mit Roter Bete.", "Hauptgericht zur Wahl – Fisch: Riesen-Scampi mit Kopf, ohne Schale, mit Zucchini-Minze-Creme. Beilage: Rosmarinkartoffeln.", "Oder Fleisch: Hirschrückenfilet mit Brombeersauce auf Kürbis-Kartoffel-Püree. Beilage: Prinzessbohnen mit San-Daniele-Schinken.", "Hausgemachter Sahnepudding mit frischer Mango.", "Menüpreis pro Person", "Donnerstag, 31. Dezember 2026 – Abendessen bei uns bis 22:00 Uhr. Reservierung telefonisch: 04131 37275. Änderungen vorbehalten."], "en": ["✦ New Year's Eve Menu · 31.12.2026", "Welcome aperitif of your choice – with alcohol: Prosecco or Buona Sera cocktail; without alcohol: Crodino or San Bitter.", "Vitello tonnato and duck breast carpaccio.", "Salmon ravioli with beetroot.", "Main course, your choice – fish: giant prawns with head, shell removed, with zucchini-mint cream. Side: rosemary potatoes.", "Or meat: venison loin fillet with blackberry sauce on pumpkin-potato purée. Side: green beans with San Daniele ham.", "Homemade cream pudding with fresh mango.", "Menu price per person", "Thursday, 31 December 2026 – dining with us until 10 pm. Reservations by phone: 04131 37275. Subject to change."], "it": ["✦ Menù di San Silvestro · 31.12.2026", "Aperitivo di benvenuto a scelta – con alcol: Prosecco o cocktail Buona Sera; analcolico: Crodino o San Bitter.", "Vitello tonnato e carpaccio di petto d'anatra.", "Ravioli al salmone con barbabietola.", "Piatto principale a scelta – pesce: gamberoni con testa, sgusciati, con crema di zucchine e menta. Contorno: patate al rosmarino.", "Oppure carne: filetto di cervo con salsa ai frutti di bosco su purè di zucca e patate. Contorno: fagiolini con prosciutto San Daniele.", "Panna cotta fatta in casa con mango fresco.", "Prezzo del menù a persona", "Giovedì 31 dicembre 2026 – cena da noi fino alle 22:00. Prenotazioni per telefono: 04131 37275. Salvo modifiche."], "fr": ["✦ Menu de la Saint-Sylvestre · 31.12.2026", "Apéritif de bienvenue au choix – avec alcool : Prosecco ou cocktail Buona Sera ; sans alcool : Crodino ou San Bitter.", "Vitello tonnato et carpaccio de magret de canard.", "Ravioli au saumon et à la betterave.", "Plat principal au choix – poisson : gambas géantes avec tête, décortiquées, crème de courgettes à la menthe. Accompagnement : pommes de terre au romarin.", "Ou viande : filet de dos de cerf, sauce aux mûres, sur purée de potiron et pommes de terre. Accompagnement : haricots verts au jambon San Daniele.", "Panna cotta maison à la mangue fraîche.", "Prix du menu par personne", "Jeudi 31 décembre 2026 – dîner chez nous jusqu'à 22h00. Réservation par téléphone : 04131 37275. Sous réserve de modifications."], "es": ["✦ Menú de Nochevieja · 31.12.2026", "Aperitivo de bienvenida a elegir – con alcohol: Prosecco o cóctel Buona Sera; sin alcohol: Crodino o San Bitter.", "Vitello tonnato y carpaccio de pechuga de pato.", "Ravioli de salmón con remolacha.", "Plato principal a elegir – pescado: langostinos gigantes con cabeza, sin cáscara, con crema de calabacín y menta. Guarnición: patatas al romero.", "O carne: lomo de ciervo con salsa de moras sobre puré de calabaza y patata. Guarnición: judías verdes con jamón San Daniele.", "Panna cotta casera con mango fresco.", "Precio del menú por persona", "Jueves, 31 de diciembre de 2026 – cena con nosotros hasta las 22:00. Reservas por teléfono: 04131 37275. Sujeto a cambios."], "sv": ["✦ Nyårsmeny · 31.12.2026", "Välkomstaperitif efter val – med alkohol: Prosecco eller Buona Sera-cocktail; utan alkohol: Crodino eller San Bitter.", "Vitello tonnato och carpaccio på andbröst.", "Laxravioli med rödbeta.", "Huvudrätt efter val – fisk: jättelika scampi med huvud, utan skal, med zucchini- och mintkräm. Tillbehör: rosmarinpotatis.", "Eller kött: hjortryggfilé med björnbärssås på pumpa- och potatispuré. Tillbehör: haricots verts med San Daniele-skinka.", "Hemlagad panna cotta med färsk mango.", "Menypris per person", "Torsdag 31 december 2026 – middag hos oss till kl. 22.00. Bordsbokning via telefon: 04131 37275. Med reservation för ändringar."], "da": ["✦ Nytårsmenu · 31.12.2026", "Velkomstaperitif efter valg – med alkohol: Prosecco eller Buona Sera-cocktail; uden alkohol: Crodino eller San Bitter.", "Vitello tonnato og carpaccio af andebryst.", "Laksravioli med rødbede.", "Hovedret efter valg – fisk: kæmpescampi med hoved, uden skal, med zucchini-mynte-creme. Tilbehør: rosmarinkartofler.", "Eller kød: hjorteryg-filet med brombærsauce på græskar-kartoffelmos. Tilbehør: grønne bønner med San Daniele-skinke.", "Hjemmelavet panna cotta med frisk mango.", "Menupris pr. person", "Torsdag den 31. december 2026 – middag hos os til kl. 22.00. Bordbestilling på telefon: 04131 37275. Med forbehold for ændringer."], "pl": ["✦ Menu sylwestrowe · 31.12.2026", "Aperitif powitalny do wyboru – z alkoholem: prosecco lub koktajl Buona Sera; bezalkoholowy: Crodino lub San Bitter.", "Vitello tonnato i carpaccio z piersi kaczki.", "Ravioli z łososiem i burakiem.", "Danie główne do wyboru – ryba: olbrzymie scampi z głową, bez skorupy, z kremem cukiniowo-miętowym. Dodatek: ziemniaki z rozmarynem.", "Lub mięso: polędwica jelenia z sosem jeżynowym na puree z dyni i ziemniaków. Dodatek: fasolka szparagowa z szynką San Daniele.", "Domowa panna cotta ze świeżym mango.", "Cena menu za osobę", "Czwartek, 31 grudnia 2026 – kolacja u nas do godz. 22:00. Rezerwacje telefonicznie: 04131 37275. Zastrzegamy możliwość zmian."], "uk": ["✦ Новорічне меню · 31.12.2026", "Вітальний аперитив на вибір – з алкоголем: просекко або коктейль Buona Sera; без алкоголю: Crodino або San Bitter.", "Вітелло тоннато та карпаччо з качиної грудки.", "Равіолі з лососем і буряком.", "Основна страва на вибір – риба: гігантські скампі з головою, без панцира, з кремом із цукіні та м’яти. Гарнір: картопля з розмарином.", "Або м’ясо: філе спинки оленя з ожиновим соусом на гарбузово-картопляному пюре. Гарнір: зелена квасоля з шинкою Сан-Даніеле.", "Домашня панна котта зі свіжим манго.", "Ціна меню на особу", "Четвер, 31 грудня 2026 – вечеря у нас до 22:00. Бронювання телефоном: 04131 37275. Можливі зміни."], "ru": ["✦ Новогоднее меню · 31.12.2026", "Приветственный аперитив на выбор – с алкоголем: просекко или коктейль Buona Sera; без алкоголя: Crodino или San Bitter.", "Вителло тоннато и карпаччо из утиной грудки.", "Равиоли с лососем и свёклой.", "Основное блюдо на выбор – рыба: гигантские скампи с головой, без панциря, с кремом из цукини и мяты. Гарнир: картофель с розмарином.", "Или мясо: филе спинки оленя с ежевичным соусом на пюре из тыквы и картофеля. Гарнир: стручковая фасоль с ветчиной Сан-Даниеле.", "Домашняя панна котта со свежим манго.", "Цена меню на человека", "Четверг, 31 декабря 2026 – ужин у нас до 22:00. Бронирование по телефону: 04131 37275. Возможны изменения."], "el": ["✦ Πρωτοχρονιάτικο μενού · 31.12.2026", "Απεριτίφ καλωσορίσματος της επιλογής σας – με αλκοόλ: Prosecco ή κοκτέιλ Buona Sera· χωρίς αλκοόλ: Crodino ή San Bitter.", "Βιτέλο τονάτο και καρπάτσιο από στήθος πάπιας.", "Ραβιόλια με σολομό και παντζάρι.", "Κυρίως πιάτο της επιλογής σας – ψάρι: γιγαντιαίες γαρίδες scampi με κεφάλι, χωρίς όστρακο, με κρέμα κολοκυθιού και δυόσμου. Συνοδευτικό: πατάτες με δεντρολίβανο.", "Ή κρέας: φιλέτο ράχης ελαφιού με σάλτσα βατόμουρου σε πουρέ κολοκύθας και πατάτας. Συνοδευτικό: φασολάκια με ζαμπόν San Daniele.", "Σπιτική πανακότα με φρέσκο μάνγκο.", "Τιμή μενού ανά άτομο", "Πέμπτη 31 Δεκεμβρίου 2026 – δείπνο μαζί μας έως τις 22:00. Κρατήσεις τηλεφωνικά: 04131 37275. Με επιφύλαξη αλλαγών."], "tr": ["✦ Yılbaşı Menüsü · 31.12.2026", "Seçime göre karşılama aperitifi – alkollü: Prosecco veya Buona Sera kokteyli; alkolsüz: Crodino veya San Bitter.", "Vitello tonnato ve ördek göğsü carpaccio.", "Somonlu ravioli, pancar ile.", "Seçime göre ana yemek – balık: kafalı, kabuğu soyulmuş dev scampi, kabak-nane kremasıyla. Garnitür: biberiyeli patates.", "Veya et: kabak-patates püresi üzerinde böğürtlen soslu geyik fileto. Garnitür: San Daniele jambonlu taze fasulye.", "Taze mangolu ev yapımı panna cotta.", "Kişi başı menü fiyatı", "31 Aralık 2026 Perşembe – akşam yemeği bizimle saat 22:00'ye kadar. Rezervasyon telefonla: 04131 37275. Değişiklik hakkı saklıdır."]};
+  var X={"de": ["Menü ansehen", "Jetzt anrufen", "Guten Rutsch ins Neue Jahr!"], "en": ["View menu", "Call now", "Happy New Year!"], "it": ["Vedi il menù", "Chiama ora", "Buon anno!"], "fr": ["Voir le menu", "Appeler", "Bonne année !"], "es": ["Ver el menú", "Llamar ahora", "¡Feliz Año Nuevo!"], "sv": ["Visa menyn", "Ring nu", "Gott nytt år!"], "da": ["Se menuen", "Ring nu", "Godt nytår!"], "pl": ["Zobacz menu", "Zadzwoń teraz", "Szczęśliwego Nowego Roku!"], "uk": ["Переглянути меню", "Зателефонувати", "З Новим роком!"], "ru": ["Смотреть меню", "Позвонить", "С Новым годом!"], "el": ["Δείτε το μενού", "Καλέστε τώρα", "Καλή χρονιά!"], "tr": ["Menüyü gör", "Hemen ara", "Mutlu yıllar!"]};
   var NAMES=["Aperitivo di benvenuto","Duetto di Antipasti","Ravioli con Salmone alla Bietola","Gamberoni Trapanese","Cervo alla Boscaiola","Pannacotta al Mango"];
-  Object.keys(N).forEach(function(l){
-    var d=MENU_DATA[l],t=N[l];if(!d||d.__ny)return;
-    var items=[
-      {name:NAMES[0],desc:t[1],price:"",icons:[]},
-      {name:NAMES[1],desc:t[2],price:"",icons:[]},
-      {name:NAMES[2],desc:t[3],price:"",icons:[]},
-      {name:NAMES[3],desc:t[4],price:"",icons:[]},
-      {name:NAMES[4],desc:t[5],price:"",icons:[]},
-      {name:NAMES[5],desc:t[6],price:"",icons:[]},
-      {name:t[7],desc:t[8],price:"75,00 \u20ac",icons:[]}
-    ];
-    d.categories.unshift({name:t[0],items:items,green:false});
-    d.nav_order=[0].concat(d.nav_order.map(function(i){return i+1;}));
-    d.__ny=true;
-  });
-  function decorate(){var c=document.querySelector("#menu-root .category");if(c)c.classList.add("nycat");}
-  var base=render;
-  render=function(l){base(l);decorate();};
-  render(document.documentElement.lang||"de");
+  var banner=document.createElement("button");banner.type="button";banner.className="nyb";
+  var bar=document.querySelector(".seasonbar");
+  if(bar)bar.insertAdjacentElement("afterend",banner);else document.body.insertBefore(banner,document.body.firstChild);
+  var ov=document.createElement("div");ov.className="nym";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
+  document.body.appendChild(ov);
+  function L(){var l=(document.documentElement.lang||"de").slice(0,2).toLowerCase();return N[l]?l:"de";}
+  function title(t){return t[0].replace("\u2726 ","").split(" \u00b7 ")[0];}
+  function paint(){
+    var l=L(),t=N[l],x=X[l];
+    banner.innerHTML="\u2726 <b>"+title(t)+"</b> 31.12. <span class='go'>"+x[0]+" \u203a</span>";
+    var parts=t[8].split(" \u2013 "),date=parts[0],rest=parts.slice(1).join(" \u2013 ");
+    rest=rest.charAt(0).toUpperCase()+rest.slice(1);
+    var h='<button type="button" class="nym-x" aria-label="Close">\u00d7</button>'+
+      '<div class="nym-date">'+date+'</div><div class="nym-h">'+title(t)+'</div><div class="nym-lead">'+rest+'</div><div class="nym-orn">\u2726</div>';
+    for(var i=0;i<6;i++)h+='<div class="nym-it"><div class="nym-n">'+NAMES[i]+'</div><div class="nym-d">'+t[i+1]+'</div></div>';
+    h+='<div class="nym-price"><b>'+(l==="en"?"\u20ac75.00":"75,00 \u20ac")+'</b><span>'+t[7]+'</span></div>'+
+      '<a class="nym-call" href="tel:+49413137275">'+x[1]+': 04131 37275</a><div class="nym-wish">'+x[2]+'</div>';
+    ov.innerHTML='<div class="nym-box">'+h+'</div>';
+  }
+  function open(){paint();ov.classList.add("show");document.body.style.overflow="hidden";}
+  function close(){ov.classList.remove("show");document.body.style.overflow="";}
+  banner.addEventListener("click",open);
+  ov.addEventListener("click",function(e){if(e.target===ov||e.target.classList.contains("nym-x"))close();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+  paint();
+  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
 </script>
 </body>
